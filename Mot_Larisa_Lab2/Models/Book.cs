@@ -12,6 +12,9 @@ namespace Mot_Larisa_Lab2.Models
         public int ID { get; set; }
 
         [Display(Name = "Book Title")]
+
+        [Required]
+        [StringLength(150, MinimumLength = 3, ErrorMessage = "Titlul trebuie să aibă între 3 și 150 de caractere.")]
         public string Title { get; set; }
 
         [Column(TypeName = "decimal(6, 2)")]
@@ -30,6 +33,7 @@ namespace Mot_Larisa_Lab2.Models
         public ICollection<Borrowing>? Borrowings { get; set; }
 
         public ICollection<BookCategory>? BookCategories { get; set; } = new List<BookCategory>();
+
     }
 }
 
