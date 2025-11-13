@@ -152,6 +152,7 @@ _context;
                 _context.Member.Add(member);
                 await _context.SaveChangesAsync();
 
+                var role = await _userManager.AddToRoleAsync(user, "User");
                 var userId = await _userManager.GetUserIdAsync(user);
                 var code = await
                _userManager.GenerateEmailConfirmationTokenAsync(user);
